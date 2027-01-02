@@ -1,0 +1,2 @@
+{ "lantai": -0.62, "kamera": { "arah": -20, "tinggi": 13, "jarak": 33, "sudut": 18, "pusat": [0, 0, 2.3] }, "ukuran": [1000, 920],
+  "model": [{ "berkas": "alas" }, { "berkas": "stetoskop" }] }

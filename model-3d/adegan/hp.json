@@ -1,0 +1,6 @@
+{ "lantai": -0.62, "kamera": { "arah": -20, "tinggi": 13, "jarak": 33, "sudut": 18, "pusat": [0, 0, 2.3] }, "ukuran": [1000, 920],
+  "model": [{ "berkas": "alas" }, { "berkas": "hp" }],
+  "tempel": [
+    { "teks": "RSI Madinah", "huruf": 0.27, "tebal": 700, "warna": "#fff", "lebar": 1.95, "tinggi": 0.5, "di": [-0.12, -0.32, 5.1], "putar": [90, 0, 0] },
+    { "teks": "Assalamu’alaikum,\nsaya mau tanya\njadwal dokter.", "huruf": 0.27, "tebal": 600, "rata": "left", "warna": "#0c4429", "lebar": 2.75, "tinggi": 1.5, "di": [1.16, -1.07, 3.5], "putar": [90, 0, 0] }
+  ] }

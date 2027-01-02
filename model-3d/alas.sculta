@@ -1,0 +1,13 @@
+# Alas bundar yang sama untuk semua objek langkah. Permukaan atas di z=0.
+def hijau(m) = m | mat("hijau", color=(0.02,0.38,0.14), roughness=0.55)
+def tua(m) = m | mat("hijau_tua", color=(0.008,0.15,0.055), roughness=0.55)
+def pucuk(m) = m | mat("pucuk", color=(0.46,0.76,0.07), roughness=0.6)
+def putih(m) = m | mat("putih", color=(0.92,0.94,0.92), roughness=0.6)
+def embun(m) = m | mat("embun", color=(0.80,0.90,0.68), roughness=0.7)
+def jingga(m) = m | mat("jingga", color=(0.95,0.36,0.03), roughness=0.5)
+def logam(m) = m | mat("logam", color=(0.62,0.68,0.66), roughness=0.3)
+def kaca(m) = m | mat("kaca", color=(0.03,0.07,0.07), roughness=0.15)
+def merah(m) = m | mat("merah", color=(0.80,0.05,0.03), roughness=0.5)
+def papan(w,h,t,r,x,y,z) = extrude2d(rect2d(w,h,r=r),-t/2,t/2,plane="xz") | bevel(outer_rim,0.04,2) | move(x,y,z)
+alas = hijau(cyl(3.7,0.42,segs=96,z0=-0.62) | bevel(outer_rim,0.06,2))
+muka = embun(cyl(3.5,0.24,segs=96,z0=-0.24) | bevel(top_rim,0.05,2))

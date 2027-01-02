@@ -1,0 +1,3 @@
+{ "lantai": -0.62, "kamera": { "arah": -20, "tinggi": 13, "jarak": 33, "sudut": 18, "pusat": [0, 0, 2.3] }, "ukuran": [1000, 920],
+  "model": [{ "berkas": "alas" }, { "berkas": "loket" }],
+  "tempel": [{ "teks": "LOKET", "huruf": 0.78, "tebal": 800, "warna": "#fff", "lebar": 4, "tinggi": 1, "di": [0, -0.87, 5.0], "putar": [90, 0, 0] }] }

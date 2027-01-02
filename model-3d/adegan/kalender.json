@@ -1,0 +1,11 @@
+{ "lantai": -0.62, "kamera": { "arah": -20, "tinggi": 13, "jarak": 33, "sudut": 18, "pusat": [0, 0, 2.3] }, "ukuran": [1000, 920],
+  "model": [{ "berkas": "alas" }, { "berkas": "kalender" }],
+  "tempel": [
+    { "teks": "Pilih harinya", "huruf": 0.5, "tebal": 700, "warna": "#fff", "lebar": 4.2, "tinggi": 0.8, "di": [0, -0.26, 3.93], "putar": [90, 0, 0] },
+    { "teks": "Sen", "huruf": 0.44, "warna": "#0c4429", "lebar": 1.1, "tinggi": 0.7, "di": [-1.37, -0.3, 2.65], "putar": [90, 0, 0] },
+    { "teks": "Sel", "huruf": 0.44, "warna": "#0c4429", "lebar": 1.1, "tinggi": 0.7, "di": [0, -0.3, 2.65], "putar": [90, 0, 0] },
+    { "teks": "Rab", "huruf": 0.44, "warna": "#0c4429", "lebar": 1.1, "tinggi": 0.7, "di": [1.37, -0.3, 2.65], "putar": [90, 0, 0] },
+    { "teks": "Kam", "huruf": 0.46, "tebal": 800, "warna": "#0c4429", "lebar": 1.25, "tinggi": 0.7, "di": [-1.37, -0.45, 1.3], "putar": [90, 0, 0] },
+    { "teks": "Jum", "huruf": 0.44, "warna": "#0c4429", "lebar": 1.1, "tinggi": 0.7, "di": [0, -0.3, 1.3], "putar": [90, 0, 0] },
+    { "teks": "Sab", "huruf": 0.44, "warna": "#0c4429", "lebar": 1.1, "tinggi": 0.7, "di": [1.37, -0.3, 1.3], "putar": [90, 0, 0] }
+  ] }

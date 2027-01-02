@@ -1,0 +1,52 @@
+/* Percobaan tampilan 3D. Berkas ini dimuat sesudah style.css dan hanya menimpa bagian hero, alur berobat, dan galeri.
+   Kalau dipakai seterusnya, pindahkan ke rsimadinah-web-admin/src (lihat model-3d/BACA-SAYA.md). */
+
+/* ===== Hero: maket gedung jadi pusat perhatian ===== */
+.hero { background: radial-gradient(46rem 30rem at 74% 58%, rgb(161 205 58 / .38), transparent 72%), radial-gradient(42rem 26rem at 6% 0, rgb(21 117 71 / .13), transparent 70%); }
+.hero-gambar { max-width: 44rem; padding-block: 0 2.5rem; }
+.hero-foto { aspect-ratio: auto; height: auto; object-fit: contain; border-radius: 0; }
+.a2 { top: -4%; left: 16%; right: auto; }
+.a3 { bottom: -2%; left: 3%; }
+.a4 { bottom: -2%; right: 2%; }
+@media (min-width: 64rem) {
+  .hero-isi { grid-template-columns: minmax(31rem, 1fr) minmax(0, 1.45fr); gap: .5rem; }
+  /* Maket melebar sampai mendekati tepi layar */
+  .hero-gambar { max-width: none; width: calc(100% + clamp(0rem, (100vw - 72rem) / 2, 7rem) + 1rem); margin-inline: 0; }
+}
+
+/* ===== Alur berobat: lima objek berdiri di satu jalan ===== */
+.adegan { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+.objek { position: relative; z-index: 1; width: min(100%, 26rem); }
+.objek > img { display: block; width: 100%; height: auto; }
+.lencana { position: absolute; right: 1%; top: 30%; width: 21%; padding: .5rem; border-radius: 1.1rem; background: #fff; box-shadow: 0 .75rem 2rem rgb(12 68 41 / .18); }
+.lencana img { display: block; width: 100%; height: auto; border-radius: .7rem; }
+.balon { border: 0; border-radius: 0; background: none; padding: 1rem 0 0; text-align: center; max-width: 30rem; }
+.balon h3 { font-size: 1.35rem; margin-bottom: .35rem; }
+
+.geser .adegan { justify-content: center; overflow: visible; padding-bottom: 2.5rem; }
+/* Kotaknya persegi dan gambarnya rata bawah, supaya semua alas berdiri di garis yang sama */
+.geser .objek { display: flex; align-items: flex-end; aspect-ratio: 1; width: min(90vw, 46svh); }
+.geser .balon { position: relative; inset: auto; box-shadow: none; margin: 0; width: calc(100vw - 2.5rem); max-width: 30rem; min-height: 10rem; }
+/* Jalan putih yang menyambung semua objek */
+.geser .adegan::after { display: none; }
+.geser .objek::before { content: ""; position: absolute; z-index: -1; left: 50%; bottom: 6%; width: 101vw; height: 13%; translate: -50% 0; background: #fff; }
+/* Objek berikutnya terlihat kecil dulu, lalu membesar saat gilirannya */
+.geser .objek > :is(img, .lencana) { scale: .78; transform-origin: 50% 92%; transition: scale .8s cubic-bezier(.2, 1.3, .4, 1); }
+.geser .tampil .objek > :is(img, .lencana) { scale: 1; }
+.geser .lencana { transform-origin: 50% 50%; transition-delay: .25s; }
+@media (min-width: 64rem) {
+  .geser .adegan { width: 58vw; padding-bottom: 1rem; }
+  .geser .objek { width: min(40vw, 60svh); }
+  .geser .objek::before { width: 59vw; }
+  .geser .balon { width: 30rem; min-height: 7.5rem; }
+  .balon h3 { font-size: 1.6rem; }
+}
+
+/* ===== Galeri: enam foto, dua foto gedung di baris pertama ===== */
+@media (min-width: 64rem) {
+  .galeri { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .galeri li, .galeri li:first-child { grid-column: span 3; grid-row: auto; }
+  .galeri li:nth-child(-n+2) { grid-column: span 6; aspect-ratio: 16 / 10; }
+}
+@media (max-width: 63.99rem) { .galeri li:nth-child(2) { grid-column: span 2; aspect-ratio: 16 / 9; } }
+.galeri li:nth-child(2) figure { border-radius: 1.5rem; }

@@ -1,0 +1,8 @@
+{ "lantai": -0.84, "kamera": { "arah": -20, "tinggi": 13, "jarak": 44, "sudut": 18, "pusat": [0, 0, 2.2] }, "ukuran": [1000, 920],
+  "model": [{ "berkas": "alas", "skala": 1.35 }, { "berkas": "gedung", "skala": 0.42, "di": [-0.1, 0.35, 0] }, { "berkas": "ambulans", "skala": 0.66, "di": [1.25, -2.15, 0] }],
+  "tempel": [
+    {"gambar": "logo-tegak-putih.webp", "potong": [0.25, 0.37, 0.77, 1], "lebar": 1.85, "tinggi": 2.08, "di": [-0.835, 0.224, 2.226], "putar": [90, 0, 0], "skala": 0.42},
+    {"teks": "RUMAH SAKIT ISLAM", "huruf": 0.42, "tebal": 800, "warna": "#fff", "lebar": 6, "tinggi": 0.8, "di": [0.446, 0.224, 2.457], "putar": [90, 0, 0], "skala": 0.42},
+    {"teks": "MADINAH", "huruf": 0.84, "tebal": 800, "warna": "#fff", "lebar": 6, "tinggi": 1.4, "di": [0.446, 0.224, 2.121], "putar": [90, 0, 0], "skala": 0.42},
+    {"teks": "IGD", "huruf": 0.72, "tebal": 800, "warna": "#c8321f", "lebar": 2.2, "tinggi": 0.84, "di": [-1.57, 0.2324, 1.05], "putar": [90, 0, 0], "skala": 0.42}
+  ] }

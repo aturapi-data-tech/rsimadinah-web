@@ -1,0 +1,30 @@
+# Halaman, taman, bendera, dan pohon di sekitar gedung. Koordinat sama dengan gedung.sculta.
+def hijau(m) = m | mat("hijau", color=(0.02,0.38,0.14), roughness=0.55)
+def hijau_tua(m) = m | mat("hijau_tua", color=(0.008,0.18,0.063), roughness=0.6)
+def jingga(m) = m | mat("jingga", color=(0.95,0.36,0.03), roughness=0.5)
+def pucuk(m) = m | mat("pucuk", color=(0.62,0.66,0.10), roughness=0.7)
+def putih(m) = m | mat("putih", color=(0.92,0.94,0.92), roughness=0.6)
+def kaca(m) = m | mat("kaca", color=(0.03,0.07,0.07), roughness=0.15)
+def seng(m) = m | mat("seng", color=(0.80,0.85,0.84), roughness=0.5)
+def merah(m) = m | mat("merah", color=(0.80,0.03,0.02), roughness=0.5)
+
+# --- Halaman ---
+alas = mat(extrude2d(rect2d(19,16.6,r=1.6),-0.7,-0.12),"alas",color=(0.03,0.30,0.12),roughness=0.7) | move(0,1.6,0)
+rumput = mat(extrude2d(rect2d(18.7,16.3,r=1.5),-0.2,-0.04),"rumput",color=(0.36,0.62,0.08),roughness=0.9) | move(0,1.6,0)
+paving = mat(box(16.6,6.2,0.1,at=(0,-3.0,0.0)),"paving",color=(0.66,0.68,0.64),roughness=0.9)
+garis_paving = mat(add([box(0.1,6.1,0.02,at=(-7.2+i*1.6,-3.0,0.055)) for i in range(10)] + [box(16.5,0.1,0.02,at=(0,y,0.055)) for y in [-1.3,-2.8,-4.3]]),"garis",color=(0.38,0.41,0.39))
+bak = jingga(extrude2d(slot2d(6.4,1.5),0,0.42) | move(4.3,-4.9,0))
+tanah = mat(extrude2d(slot2d(6.1,1.2),0.3,0.46),"tanah",color=(0.16,0.34,0.05)) | move(4.3,-4.9,0)
+
+# --- Tiang bendera ---
+tiang_bendera = mat(cyl(0.055,8.4,z0=0.4) | add(sphere(0.13,at=(0,0,8.85))),"logam",color=(0.75,0.78,0.78),roughness=0.3) | move(7.0,-4.9,0)
+def kibar(z0,z1) = sheet([[(7.05+j*0.16,-4.9+0.13*sin(j*0.75),z-0.012*j*j*0.5) for j in range(14)] for z in [z0,(z0+z1)/2,z1]],t=0.03)
+bendera_merah = merah(kibar(8.0,8.65))
+bendera_putih = putih(kibar(7.35,8.0))
+
+# --- Pohon dan perdu ---
+def batang(x,y,h) = cone(0.2,0.12,h,segs=10) | move(x,y,h/2)
+def tajuk(x,y,z,r) = add([icosphere(r,subdiv=2,at=(x,y,z)), icosphere(r*0.72,subdiv=2,at=(x+r*0.75,y-0.2*r,z-0.3*r)), icosphere(r*0.7,subdiv=2,at=(x-r*0.72,y+0.1*r,z-0.25*r)), icosphere(r*0.66,subdiv=2,at=(x+0.1*r,y-0.5*r,z+0.55*r))])
+pohon_batang = mat(add([batang(8.4,-1.2,2.6), batang(8.2,6.6,3.2), batang(-8.3,5.6,3.0), batang(-8.35,-4.9,1.5)]),"kayu",color=(0.24,0.12,0.05))
+pohon_tajuk = mat(add([tajuk(8.4,-1.2,3.3,1.05), tajuk(8.2,6.6,4.2,1.5), tajuk(-8.3,5.6,3.9,1.3), tajuk(-8.35,-4.9,1.9,0.75)]),"daun",color=(0.10,0.36,0.06),roughness=0.9) | smooth(40)
+perdu = mat(add([icosphere(r,subdiv=2,at=(x,y,z)) for (x,y,z,r) in [(1.9,-4.9,0.65,0.42),(4.4,-4.9,0.68,0.46),(5.4,-4.8,0.6,0.36),(6.1,-4.95,0.72,0.5)]]),"perdu",color=(0.42,0.60,0.05),roughness=0.9) | smooth(40)
