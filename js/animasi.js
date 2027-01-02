@@ -1,4 +1,4 @@
-// Salam menurut jam, jadwal per hari, dan gerak halaman.
+// Salam menurut jam dan gerak halaman.
 (function () {
   var akar = document.documentElement;
 
@@ -6,42 +6,6 @@
   var jam = new Date().getHours();
   document.querySelector('[data-salam]').textContent = 'selamat ' +
     (jam >= 4 && jam < 10 ? 'pagi' : jam >= 10 && jam < 15 ? 'siang' : jam >= 15 && jam < 18 ? 'sore' : 'malam') + '.';
-
-  // --- Jadwal per hari: tab dibuka pada hari ini; tanpa JavaScript semua hari tampil ---
-  var daftarTab = document.querySelector('.tab-hari');
-  var tab = [].slice.call(document.querySelectorAll('[data-hari]'));
-  function bukaHari(t, fokus) {
-    tab.forEach(function (x) {
-      var pilih = x === t;
-      x.setAttribute('aria-selected', String(pilih));
-      x.tabIndex = pilih ? 0 : -1;
-      document.getElementById('hari-' + x.dataset.hari).hidden = !pilih;
-    });
-    // Geser deretan tab saja, bukan halamannya, supaya hari terpilih terlihat di layar sempit
-    daftarTab.scrollLeft = t.offsetLeft - daftarTab.offsetLeft - (daftarTab.clientWidth - t.offsetWidth) / 2;
-    if (fokus) t.focus({ preventScroll: true });
-  }
-  // Di HP deretan hari menempel di atas: setelah ganti hari, tampilkan jadwalnya dari awal
-  function keAwal(t) {
-    var p = document.getElementById('hari-' + t.dataset.hari);
-    if (p.getBoundingClientRect().top < daftarTab.getBoundingClientRect().bottom - 1) p.scrollIntoView({ block: 'start', behavior: 'instant' });
-  }
-  if (tab.length) {
-    daftarTab.hidden = false;
-    tab.forEach(function (x) {
-      var p = document.getElementById('hari-' + x.dataset.hari);
-      p.setAttribute('role', 'tabpanel');
-      p.setAttribute('aria-labelledby', x.id);
-    });
-    var ini = new Date().getDay() || 7;
-    bukaHari(tab.filter(function (x) { return +x.dataset.hari === ini; })[0] || tab[0]);
-    daftarTab.addEventListener('click', function (e) { if (e.target.dataset.hari) { bukaHari(e.target); keAwal(e.target); } });
-    daftarTab.addEventListener('keydown', function (e) {
-      var i = tab.indexOf(document.activeElement), n = tab.length;
-      var ke = { ArrowRight: (i + 1) % n, ArrowLeft: (i + n - 1) % n, Home: 0, End: n - 1 }[e.key];
-      if (ke !== undefined) { e.preventDefault(); bukaHari(tab[ke], true); keAwal(tab[ke]); }
-    });
-  }
 
   if (!akar.classList.contains('gerak')) return;
 
@@ -63,7 +27,7 @@
 
   // --- Isi muncul bergantian saat masuk layar. Yang sudah terlihat saat halaman dibuka tidak disembunyikan. ---
   if ('IntersectionObserver' in window) {
-    var isi = '.igd, .judul, .catatan-jadwal, .hari-jadwal li, .poli li, .daftar-ikon li, .bpjs > div, .galeri li, .kutipan, .motto, .tentang-isi h3, .tentang-isi p, .misi li, .kontak li, .peta';
+    var isi = '.igd, .judul, .poli li, .daftar-ikon li, .bpjs > div, .galeri li, .kutipan, .motto, .tentang-isi h3, .tentang-isi p, .misi li, .kontak li, .peta';
     var pengamat = new IntersectionObserver(function (e) {
       e.filter(function (x) { return x.isIntersecting; }).forEach(function (x, i) {
         var el = x.target;
